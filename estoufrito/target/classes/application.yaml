@@ -2,9 +2,9 @@ spring:
   application:
     name: estoufrito
   datasource:
-    url: jdbc:postgresql://localhost:5433/postgres
-    username: postgres
-    password: luis2006
+    url: jdbc:postgresql://ep-morning-art-b60zopvr.c-2.sa-east-1.aws.neon.tech/neondb?sslmode=require
+    username: neondb_owner
+    password: npg_oPCW8Su7FJEB
     driver-class-name: org.postgresql.Driver
   jpa:
     database-platform: org.hibernate.dialect.PostgreSQLDialect
@@ -15,3 +15,4 @@ spring:
 app:
   cors:
     origem: ${APP_CORS_ORIGEM:http://localhost:8081}
+

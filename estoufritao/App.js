@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
+import * as api from './src/api';
 import TelaPrincipal from './src/telas/TelaPrincipal';
 import TelaEstatistica from './src/telas/TelaEstatistica';
 import { estilos } from './src/estilos';

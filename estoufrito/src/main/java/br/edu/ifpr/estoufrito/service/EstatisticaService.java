@@ -83,7 +83,6 @@ public class EstatisticaService {
         }
 
         Estatistica novaEstatistica = new Estatistica();
-        novaEstatistica.setId(1L);
         return estatisticaRepository.save(novaEstatistica);
     }
 

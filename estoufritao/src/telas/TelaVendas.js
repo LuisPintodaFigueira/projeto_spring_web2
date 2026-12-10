@@ -35,7 +35,9 @@ export default function TelaVendas() {
             });
     }, []);
 
-    function mostrarVenda(venda) {
+    function mostrarVenda(venda, indice) {
+        const numeroDaVenda = listaDeVendas.length - indice;
+
         function mostrarItem(item) {
             return (
                 <Text key={item.id} style={estilos.suave}>
@@ -46,7 +48,7 @@ export default function TelaVendas() {
 
         return (
             <View key={venda.id} style={estilos.cartao}>
-                <Text style={estilos.nome}>Venda #{venda.id}</Text>
+                <Text style={estilos.nome}>Venda {numeroDaVenda}</Text>
                 <Text style={estilos.suave}>{formatarData(venda.dataHora)}</Text>
                 <Text style={estilos.texto}>
                     Total: {formatarMoeda(venda.totalVendido)}
