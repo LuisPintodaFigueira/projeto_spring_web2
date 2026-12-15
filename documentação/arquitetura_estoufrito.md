@@ -4,7 +4,7 @@
 
 O projeto é dividido em duas partes que conversam pela internet (protocolo HTTP) trocando dados em formato JSON. A primeira é o aplicativo, que é o frontend e fica na pasta estoufritao. A segunda é a API, que é o backend e fica na pasta estoufrito. O aplicativo não mexe direto no banco de dados. Ele sempre pede para a API, e a API é quem guarda e busca as informações no banco PostgreSQL.
 
-No repositório do GitHub (projeto\_spring\_web2) ficam três pastas: a documentacao, com os arquivos entregues, a estoufrito com o backend e a estoufritao com o frontend.
+No repositório do GitHub (projeto\_spring\_web2) ficam três pastas: a documentação, com os arquivos entregues, a estoufrito com o backend e a estoufritao com o frontend.
 
 ## **Backend**
 
@@ -14,7 +14,7 @@ Na pasta model ficam as classes que representam os dados do sistema: Produto, Ca
 
 Na pasta service ficam as regras do sistema. É aqui que validamos os dados e fazemos as contas. O ProdutoService, por exemplo, confere se o preço é maior que zero, se o custo e o estoque não são negativos e se a quantidade adicionada é maior que zero. Ao cadastrar um produto e ao trocar a categoria dele, o ProdutoService também consulta o CategoriaRepository para ver se a categoria existe, e recusa se não existir. O VendaService confere se tem estoque, desconta a quantidade vendida, calcula o total e o lucro e salva a venda. Depois chama o EstatisticaService para somar essa venda no total geral e montar os detalhes por categoria e produto. É no VendaService também que fica o método de finalizar o dia. Também existem o CategoriaService e o EstatisticaService.
 
-Na pasta controller ficam as classes que recebem os pedidos que vêm do aplicativo. Elas não têm lógica, só recebem o que chegou e passam para o service. Existe um controller para cada assunto: categorias, produtos, vendas e estatísticas. Na pasta dto ficam classes pequenas que organizam os dados recebidos nas vendas e os dados enviados nas estatísticas. Por fim, a pasta config guarda as configurações, como o CorsConfig e o ApiExceptionHandler, que organiza as mensagens de erro.
+Na pasta controller ficam as classes que recebem os pedidos que vêm do aplicativo. Elas não têm lógica, só recebem o que chegou e passam para o service. Existe um controller para cada assunto: categorias, produtos, vendas e estatísticas. Na pasta dto ficam classes pequenas que organizam os dados recebidos nas vendas (VendaRequest e ItemPedidoRequest) e os dados enviados nas estatísticas (EstatisticaResponse, EstatisticaCategoriaResponse e EstatisticaProdutoResponse). Por fim, a pasta config guarda as configurações, como o CorsConfig e o ApiExceptionHandler, que organiza as mensagens de erro.
 
 ### **Como as rotas funcionam**
 
@@ -34,7 +34,7 @@ Quando algo dá errado, a API sempre responde com uma mensagem curta no formato 
 
 ### **Banco de dados e configurações**
 
-O banco é o PostgreSQL, rodando na porta 5433\. As tabelas são criadas automaticamente pelo JPA quando o backend sobe, então não foi preciso escrever SQL. São cinco tabelas: categoria, produto, venda, item\_venda e estatistica. Uma venda tem vários itens, e cada item guarda o nome, o preço e o custo que o produto tinha na hora da venda, para a venda antiga não mudar se o preço do produto mudar depois. A venda guarda a data e hora em que foi feita e também a data de fechamento, que fica vazia até o dia ser finalizado. O produto guarda o nome da categoria como texto. A tabela de estatística tem só uma linha, com os totais.
+O banco é o PostgreSQL, hospedado na nuvem pelo serviço Neon, com conexão segura (SSL). As tabelas são criadas automaticamente pelo JPA quando o backend sobe, então não foi preciso escrever SQL. São cinco tabelas: categoria, produto, venda, item\_venda e estatistica. Uma venda tem vários itens, e cada item guarda o nome, o preço e o custo que o produto tinha na hora da venda, para a venda antiga não mudar se o preço do produto mudar depois. A venda guarda a data e hora em que foi feita e também a data de fechamento, que fica vazia até o dia ser finalizado. O produto guarda o nome da categoria como texto. A tabela de estatística tem só uma linha, com os totais.
 
 Essas configurações ficam no arquivo application.yaml, que tem a conexão com o banco e a origem que o CORS libera. Para os testes existe um segundo arquivo, o application-test.yaml, que fica na pasta de testes e usa um banco H2 em memória. Assim o teste automático do backend roda sem precisar do PostgreSQL ligado.
 
@@ -58,9 +58,13 @@ No backend, os nomes das pastas (pacotes) ficam em minúsculo e no singular, com
 
 No frontend, as pastas também ficam em minúsculo (src, telas, componentes). Os arquivos das telas e dos componentes começam com letra maiúscula, e as telas sempre começam com a palavra Tela, como TelaProdutos.js. Os arquivos de apoio ficam em minúsculo, como api.js e util.js. As funções e as variáveis ficam em camelCase e em português, com nomes compridos para ficar fácil de entender, como listaDeProdutos e estaCarregando. Os estados do useState seguem o padrão nome e setNome, os estilos ficam todos no estilos.js, com nomes em camelCase que dizem o que estilizam (como botaoCategoria e barraDeAbas), e as constantes ficam todas em maiúsculo, como API\_URL e TODAS\_AS\_CATEGORIAS.
 
+## **Diagramas**
+
+Os diagramas ficam no arquivo estoufrito\_diagramas.pdf, e a versão editável (draw.io) no estoufrito\_diagramas.drawio. São eles: casos de uso (1), arquitetura (2), modelo de dados (3), classes do modelo e DTOs (4) e classes por camada (5).
+
 ## **Como rodar o projeto**
 
-Para rodar o backend, é preciso deixar o PostgreSQL ligado na porta 5433, entrar na pasta estoufrito e rodar o comando ./mvnw spring-boot:run. A API sobe em http\://localhost:8080.
+Para rodar o backend, é preciso ter internet (o banco fica na nuvem), entrar na pasta estoufrito e rodar o comando ./mvnw spring-boot:run. A API sobe em http\://localhost:8080.
 
 Para rodar o frontend, basta na pasta estoufritao, rodar o comando npm install para baixar as dependências e depois npx expo start. Para abrir direto no navegador dá para usar npm run web.
 

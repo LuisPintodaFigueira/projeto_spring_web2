@@ -2,7 +2,7 @@
 
 ## **Ideia geral**
 
-A interface é simples, com poucas telas e botões grandes. O aplicativo usa um tema escuro, com fundo quase preto, e o laranja como cor de destaque, para lembrar a cor do pastel. Ele funciona na horizontal.
+A interface é simples, com poucas telas e botões grandes. O aplicativo usa um tema escuro, com fundo quase preto, e o laranja como cor de destaque, para lembrar a cor do pastel. Ele funciona na vertical (modo retrato).
 
 ## **Cores**
 

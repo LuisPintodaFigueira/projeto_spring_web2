@@ -34,7 +34,7 @@ RF13 – Finalizar o dia, pedindo confirmação: as vendas deixam de aparecer no
 
 RNF01 – O backend é uma API REST feita com Spring Boot e Java 17\. (Prioridade: Alta)
 
-RNF02 – Os dados ficam em um banco PostgreSQL. (Prioridade: Alta)
+RNF02 – Os dados ficam em um banco PostgreSQL, hospedado na nuvem (Neon). (Prioridade: Alta)
 
 RNF03 – O frontend é feito em React Native com Expo e usa a API. (Prioridade: Alta)
 
@@ -50,5 +50,5 @@ RNF08 – O endereço da API usado pelo aplicativo pode ser trocado por uma vari
 
 RNF09 – O código é separado em camadas e os nomes são em português. (Prioridade: Baixa)
 
-RNF10 – O teste automático do backend usa um banco H2 em memória, para não depender do PostgreSQL. (Prioridade: Baixa)
+RNF10 – O teste automático do backend usa um banco H2 em memória, para não depender do banco PostgreSQL. (Prioridade: Baixa)
 
