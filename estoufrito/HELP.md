@@ -26,3 +26,42 @@ While most of the inheritance is fine, it also inherits unwanted elements like `
 To prevent this, the project POM contains empty overrides for these elements.
 If you manually switch to a different parent and actually want the inheritance, you need to remove those overrides.
 
+# Banco de dados local
+
+A aplicação usa PostgreSQL local em `localhost:5432`, no banco `estoufrito`.
+O driver PostgreSQL já está declarado no `pom.xml`. A URL, o usuário e a senha
+podem ser sobrescritos com `DB_URL`, `DB_USERNAME` e `DB_PASSWORD`.
+
+Na máquina verificada, o cliente e os pacotes do servidor PostgreSQL 15 estão
+instalados, mas não há um cluster configurado/ativo. Em Debian/Ubuntu, crie e
+inicie o cluster (se ainda não existir):
+
+```sh
+sudo pg_createcluster 15 main --start
+```
+
+Crie o usuário e o banco. O comando `\password` solicitará a senha sem gravá-la
+no histórico do terminal:
+
+```sh
+sudo -u postgres psql
+```
+
+No prompt do PostgreSQL:
+
+```sql
+CREATE ROLE estoufrito WITH LOGIN;
+\password estoufrito
+CREATE DATABASE estoufrito OWNER estoufrito;
+\q
+```
+
+Use `luis2006` como senha do usuário PostgreSQL e execute a aplicação (ou defina
+`DB_PASSWORD` para sobrescrever esse valor):
+
+```sh
+./mvnw spring-boot:run
+```
+
+O Hibernate mantém `ddl-auto: update`, então cria/atualiza as tabelas das
+entidades ao iniciar. O banco Neon não é mais usado pela configuração padrão.
