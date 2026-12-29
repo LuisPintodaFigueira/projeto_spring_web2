@@ -19,6 +19,7 @@ export function ProdutoItem(props) {
     const aoAlterarProduto = props.aoMudar;
     const listaDeCategorias = props.categorias;
     const [textoDoNovoPreco, setTextoDoNovoPreco] = useState('');
+    const [textoDoNovoCusto, setTextoDoNovoCusto] = useState('');
     const [textoDaQuantidade, setTextoDaQuantidade] = useState('');
     const [estaAlterandoCategoria, setEstaAlterandoCategoria] = useState(false);
 
@@ -76,6 +77,23 @@ export function ProdutoItem(props) {
             aoAlterarProduto();
         } catch {
             avisar('Não foi possível alterar o preço.');
+        }
+    }
+
+    async function salvarNovoCusto() {
+        const novoCusto = lerNumero(textoDoNovoCusto);
+
+        if (isNaN(novoCusto) || novoCusto < 0) {
+            avisar('Custo inválido. Informe um valor zero ou maior.');
+            return;
+        }
+
+        try {
+            await api.alterarCustoDoProduto(produto.id, novoCusto);
+            setTextoDoNovoCusto('');
+            aoAlterarProduto();
+        } catch {
+            avisar('Não foi possível alterar o custo.');
         }
     }
 
@@ -139,6 +157,17 @@ export function ProdutoItem(props) {
                     onChangeText={setTextoDoNovoPreco}
                 />
                 <Botao titulo="Alterar preço" pequeno aoApertar={salvarNovoPreco} />
+            </View>
+
+            <View style={[estilos.linha, estilos.linhaDeEntrada]}>
+                <TextInput
+                    style={[estilos.entrada, estilos.entradaCompacta]}
+                    placeholder="Novo custo"
+                    keyboardType="decimal-pad"
+                    value={textoDoNovoCusto}
+                    onChangeText={setTextoDoNovoCusto}
+                />
+                <Botao titulo="Alterar custo" pequeno aoApertar={salvarNovoCusto} />
             </View>
 
             <View style={[estilos.linha, estilos.linhaDeEntrada]}>

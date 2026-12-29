@@ -38,6 +38,15 @@ public class ProdutoService {
         return produtoRepository.save(produto);
     }
 
+    public Produto alterarCusto(Long idDoProduto, BigDecimal novoCusto) {
+        validarCusto(novoCusto);
+
+        Produto produto = buscarProduto(idDoProduto);
+        produto.setCusto(novoCusto);
+
+        return produtoRepository.save(produto);
+    }
+
     public Produto alterarCategoria(Long idDoProduto, String novaCategoria) {
         String nomeDaCategoria = validarCategoria(novaCategoria);
 
@@ -82,9 +91,7 @@ public class ProdutoService {
 
         validarPreco(produto.getPreco());
 
-        if (produto.getCusto() == null || produto.getCusto().signum() < 0) {
-            throw new IllegalArgumentException("o custo não pode ser negativo");
-        }
+        validarCusto(produto.getCusto());
 
         if (produto.getQuantidadeEstoque() < 0) {
             throw new IllegalArgumentException("o estoque não pode ser negativo");
@@ -94,6 +101,12 @@ public class ProdutoService {
     private void validarPreco(BigDecimal preco) {
         if (preco == null || preco.signum() <= 0) {
             throw new IllegalArgumentException("o preço deve ser maior que zero");
+        }
+    }
+
+    private void validarCusto(BigDecimal custo) {
+        if (custo == null || custo.signum() < 0) {
+            throw new IllegalArgumentException("o custo deve ser zero ou maior");
         }
     }
 

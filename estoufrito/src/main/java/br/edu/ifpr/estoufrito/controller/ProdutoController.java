@@ -40,6 +40,15 @@ public class ProdutoController {
         return produtoService.alterarPreco(id, produto.getPreco());
     }
 
+    @PutMapping("/{id}/custo")
+    public Produto alterarCusto(@PathVariable Long id, @RequestBody(required = false) Produto produto) {
+        if (produto == null) {
+            throw new IllegalArgumentException("informe o novo custo");
+        }
+
+        return produtoService.alterarCusto(id, produto.getCusto());
+    }
+
     @PutMapping("/{id}/categoria")
     public Produto alterarCategoria(@PathVariable Long id, @RequestBody(required = false) Produto produto) {
         if (produto == null) {

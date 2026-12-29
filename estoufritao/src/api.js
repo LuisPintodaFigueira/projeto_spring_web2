@@ -53,6 +53,8 @@ export const adicionarProduto = (produto) => requisicao('/v1/produtos', 'POST', 
 
 export const alterarPrecoDoProduto = (idDoProduto, novoPreco) => requisicao(`/v1/produtos/${idDoProduto}/preco`, 'PUT', { preco: novoPreco });
 
+export const alterarCustoDoProduto = (idDoProduto, novoCusto) => requisicao(`/v1/produtos/${idDoProduto}/custo`, 'PUT', { custo: novoCusto });
+
 export const adicionarProdutosAoEstoque = (id, quantidadeEstoque) => requisicao(`/v1/produtos/${id}/estoque`, 'PATCH', { quantidadeEstoque });
 
 export const alterarCategoriaDoProduto = (id, categoria) => requisicao(`/v1/produtos/${id}/categoria`, 'PUT', { categoria });
